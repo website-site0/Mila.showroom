@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mila — Ապրանքի մանրամասներ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..400;1,9..144,300..400&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+      :root{
+        --ivory:#F6F2EA;
+        --sand:#EDE3D3;
+        --charcoal:#211E1B;
+        --charcoal-soft:#5C564C;
+        --bronze:#A6805A;
+        --bronze-deep:#8B6239;
+        --pomegranate:#6E2430;
+        --line: rgba(33,30,27,0.14);
+        --line-soft: rgba(33,30,27,0.08);
+        --ease: cubic-bezier(0.22,1,0.36,1);
+        --dur: 700ms;
+      }
+
+      *{box-sizing:border-box; margin:0; padding:0;}
+      html{scroll-behavior:smooth;}
+      body{
+        background:var(--ivory);
+        color:var(--charcoal);
+        font-family:'Manrope',sans-serif;
+        font-weight:300;
+        -webkit-font-smoothing:antialiased;
+        overflow-x:hidden;
+      }
+      img{display:block; max-width:100%;}
+      a{color:inherit; text-decoration:none;}
+
+      /* Header */
+      header.topbar{
+        position:fixed; top:0; left:0; right:0; z-index:100;
+        background:rgba(246,242,234,0.86);
+        backdrop-filter: blur(10px) saturate(140%);
+        border-bottom:1px solid var(--line-soft);
+      }
+      .topbar-inner{
+        display:flex; align-items:center; justify-content:space-between;
+        padding:22px 56px;
+        max-width:1320px; margin:0 auto;
+      }
+      @media (max-width:900px){ .topbar-inner{padding:18px 24px;} }
+      .logo{
+        font-family:'Fraunces',serif;
+        font-size:18px;
+        letter-spacing:0.18em;
+        text-transform:uppercase;
+      }
+      .logo span{ color:var(--bronze); }
+      .back-link{
+        font-size:11px; letter-spacing:0.16em; text-transform:uppercase;
+        display:flex; align-items:center; gap:8px; transition:color .3s;
+      }
+      .back-link:hover{ color:var(--bronze); }
+
+      /* Product Layout */
+      .product-container {
+        max-width: 1320px;
+        margin: 120px auto 80px;
+        padding: 0 56px;
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        gap: 60px;
+      }
+
+      @media (max-width: 900px) {
+        .product-container {
+          grid-template-columns: 1fr;
+          margin-top: 90px;
+          padding: 0 24px;
+          gap: 40px;
+        }
+      }
+
+      /* Gallery */
+      .product-gallery {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .main-image-frame {
+        width: 100%;
+        aspect-ratio: 4/5;
+        background: var(--sand);
+        border: 1px solid var(--line);
+        overflow: hidden;
+        position: relative;
+      }
+      .main-image-frame img {
+        width: 100%; height: 100%; object-fit: cover;
+        transition: opacity 0.4s var(--ease);
+      }
+      .thumbnails {
+        display: flex;
+        gap: 12px;
+      }
+      .thumb-item {
+        width: 80px;
+        aspect-ratio: 4/5;
+        background: var(--sand);
+        border: 1px solid var(--line);
+        cursor: pointer;
+        opacity: 0.6;
+        transition: opacity 0.3s, border-color 0.3s;
+      }
+      .thumb-item.active, .thumb-item:hover {
+        opacity: 1;
+        border-color: var(--bronze);
+      }
+      .thumb-item img {
+        width: 100%; height: 100%; object-fit: cover;
+      }
+
+      /* Product Details */
+      .product-details {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .eyebrow {
+        font-size: 11px;
+        letter-spacing: 0.32em;
+        text-transform: uppercase;
+        color: var(--charcoal-soft);
+        font-weight: 600;
+        margin-bottom: 12px;
+      }
+      .product-title {
+        font-family: 'Fraunces', serif;
+        font-size: clamp(32px, 3vw, 42px);
+        font-weight: 400;
+        margin-bottom: 12px;
+      }
+      .product-price {
+        font-family: 'Fraunces', serif;
+        font-size: 22px;
+        color: var(--bronze-deep);
+        margin-bottom: 24px;
+      }
+      .product-desc {
+        font-size: 14.5px;
+        line-height: 1.8;
+        color: var(--charcoal-soft);
+        margin-bottom: 32px;
+        padding-bottom: 24px;
+        border-bottom: 1px solid var(--line-soft);
+      }
+
+      /* Options */
+      .option-group {
+        margin-bottom: 24px;
+      }
+      .option-label {
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        margin-bottom: 12px;
+        display: block;
+      }
+      .size-selector {
+        display: flex;
+        gap: 12px;
+      }
+      .size-btn {
+        width: 44px; height: 44px;
+        border: 1px solid var(--line);
+        background: transparent;
+        font-family: inherit;
+        font-size: 12px;
+        cursor: pointer;
+        transition: all 0.3s var(--ease);
+      }
+      .size-btn:hover, .size-btn.active {
+        background: var(--charcoal);
+        color: var(--ivory);
+        border-color: var(--charcoal);
+      }
+
+      /* Actions */
+      .btn-add {
+        width: 100%;
+        padding: 18px;
+        background: var(--charcoal);
+        color: var(--ivory);
+        border: none;
+        font-size: 11.5px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: background 0.3s var(--ease);
+        margin-top: 16px;
+      }
+      .btn-add:hover {
+        background: var(--bronze-deep);
+      }
+
+      .atelier-info {
+        margin-top: 40px;
+        padding: 20px;
+        background: rgba(237, 227, 211, 0.4);
+        border-left: 2px solid var(--bronze);
+        font-size: 13px;
+        line-height: 1.6;
+        color: var(--charcoal-soft);
+      }
+    </style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="collection.html" class="back-link">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M14 8H2M2 8L7 3M2 8L7 13" stroke="currentColor" stroke-width="1.2"/></svg>
+      Վերադարձ արխիվ
+    </a>
+    <div class="logo"> Mila <span>Show</span></div>
+  </div>
+</header>
+
+<main class="product-container">
+  <!-- Ձախ՝ Պատկերասրահ -->
+  <div class="product-gallery">
+    <div class="main-image-frame">
+      <img id="mainImage" src="fashion-carusel7.jpg" alt="Ապրանքի նկար">
+    </div>
+    <div class="thumbnails" id="thumbContainer">
+      <!-- Դինամիկ փոքրապատկերներ -->
+    </div>
+  </div>
+
+  <!-- Ուղիղ՝ Տեղեկություն -->
+  <div class="product-details">
+    <span class="eyebrow" id="pNumber">N 01</span>
+    <h1 class="product-title" id="pTitle">Արարատ Սյուն</h1>
+    <div class="product-price" id="pPrice">֏148,000</div>
+    <p class="product-desc" id="pDesc">
+      Մետաքսյա կրեպ, ձեռագործ կարված փեշ: Ներշնչված հայկական տեքստիլ մոտիվներով և վերամշակված ընթացիկ հավաքածույի համար:
+    </p>
+
+    <div class="option-group">
+      <span class="option-label">Ընտրել չափսը</span>
+      <div class="size-selector">
+        <button class="size-btn">XS</button>
+        <button class="size-btn active">S</button>
+        <button class="size-btn">M</button>
+        <button class="size-btn">L</button>
+      </div>
+    </div>
+
+    <button class="btn-add"><a href="instagrm.com">Գնել Instagram-ով</a></button>
+
+    <div class="atelier-info">
+      <strong>Ատելյեի երաշխիք.</strong> Յուրաքանչյուր նմուշ անհատապես ձեռքով մշակվում է Երևանում: Պատրաստվում է պատվերով կամ սահմանափակ քանակությամբ:
+    </div>
+  </div>
+</main>
+
+<script>
+  // Բոլոր ապրանքների տվյալների բազան (Database mock)
+  const products = {
+    'ararat': {
+      number: 'N 01 — Արխիվ',
+      title: 'Արարատ Սյուն',
+      price: '֏148,000',
+      desc: 'Պատրաստված է մաքուր մետաքսյա կրեպից՝ ձեռագործ կարված փեշով: Սիլուետը մշակված է հայկական քարե քանդակների կառուցվածքը հիշեցնելու համար՝ հոսուն շարժման հետ մեկտեղ:',
+      images: ['fashion-carusel7.jpg', 'fashion-carusel5.jpg', 'fashion-carusel6.jpg']
+    },
+    'sevan': {
+      number: 'N 02 — Արխիվ',
+      title: 'Սևան Սլիփ',
+      price: '֏96,000',
+      desc: 'Շեղ կտրվածքով ատլասե զգեստ, որն արտացոլում է լույսը Սևանա լճի մակերևույթի նման: Նրբագեղ մինիմալիստական դիզայն՝ ձեռքով մշակված ներքին կարերով:',
+      images: ['fashion-carusel5.jpg', 'fashion-carusel7.jpg', 'fashion-carusel2.jpg']
+    },
+    'sculpted_wool_coat': {
+      number: 'N 03 — Արխիվ',
+      title: 'Քանդակագործական Բրդյա Վերարկու',
+      price: '֏348,000',
+      desc: 'Նրբագեղ կորսետով և տաբատով անսամբլ՝ պատրաստված թափանցիկ թևքերով և դետալացված կապիչներով՝ կառուցվածքային, բայց շքեղ սիլուետի համար:',
+      images: ['fashion-carusel1.jpg', 'fashion-carusel2.jpg', 'fashion-carusel3.jpg']
+    },
+    'linen_poet_blouse': {
+      number: 'N 04 — Արխիվ',
+      title: 'Կտավատի Պոետի Բլուզ',
+      price: '֏125,000',
+      desc: 'Վառ հոսող կարմիր զգեստ՝ լայն ծալքավոր շրջազգեստով, որը նախագծված է յուրաքանչյուր քայլի հետ շունչ կտրող շարժում ապահովելու համար:',
+      images: ['fashion-carusel4.jpg', 'fashion-carusel5.jpg', 'fashion-carusel6.jpg']
+    },
+    'vintage_wrap_dress': {
+      number: 'N 05 — Արխիվ',
+      title: 'Վինտաժ Վրապ Զգեստ',
+      price: '֏180,000',
+      desc: 'Ժամանակակից առօրյա հագուստ՝ կողավոր կրոպ-թոփով և արձակված վերնաշապիկով՝ ան ջանք ամենօրյա էլեգանտության համար:',
+      images: ['fashion-carusel7.jpg', 'fashion-carusel8.jpg', 'fashion-carusel9.jpg']
+    },
+    'gyumri': {
+      number: 'N 03 — Արխիվ',
+      title: 'Գյումրի Վրապ',
+      price: '֏121,000',
+      desc: 'Ծանր բրդյա խառնուրդից պատրաստված զգեստ՝ ձեռքով փորագրված եղջյուրե կոճակներով, ներշնչված 19-րդ դարի Ալեքսանդրապոլի քաղաքային նորաձևությամբ:',
+      images: ['fashion-carusel6.jpg', 'fashion-carusel3.jpg', 'fashion-carusel4.jpg']
+    },
+    'dvin': {
+      number: 'N 04 — Արխիվ',
+      title: 'Դվին Միդի',
+      price: '֏89,000',
+      desc: 'Բնական ֆակտուրային կտավատ՝ փորագրված ոսկրային դետալներով: Կատարյալ վինտաժ սիլուետ՝ ընդգծված գոտկատեղով և բաց ուսերով:',
+      images: ['fashion-carusel2.jpg', 'fashion-carusel7.jpg', 'fashion-carusel5.jpg']
+    },
+    'lori': {
+      number: 'N 07 — Արխիվ',
+      title: 'Լոռի Երեկոյան Զգեստ',
+      price: '֏165,000',
+      desc: 'Երեկոյան ձևվածք՝ մեկ ամբողջական կտորից: Ձևանմուշը վերցված է Լոռվա գորգագործությանը բնորոշ կորագծերից:',
+      images: ['fashion-carusel4.jpg', 'fashion-carusel6.jpg', 'fashion-carusel2.jpg']
+    },
+    'shirak': {
+      number: 'N 11 — Արխիվ',
+      title: 'Շիրակ Ամենօրյա Զգեստ',
+      price: '֏110,000',
+      desc: 'Դասական վերնաշապիկ-զգեստ՝ իջեցված ուսագծով և ծնկից ցածր փեշով, կարված փափկեցված բամբակյա թվիլից:',
+      images: ['fashion-carusel3.jpg', 'fashion-carusel5.jpg', 'fashion-carusel7.jpg']
+    }
+  };
+
+  // Կարդալ URL-ից id պարամետրը (օրինակ` product.html?id=ararat)
+  const urlParams = new URLSearchParams(window.location.search);
+  const productId = urlParams.get('id') || 'ararat'; // default ararat
+
+  const product = products[productId] || products['ararat'];
+
+  // Լրացնել տվյալները HTML-ում
+  document.getElementById('pNumber').innerText = product.number;
+  document.getElementById('pTitle').innerText = product.title;
+  document.getElementById('pPrice').innerText = product.price;
+  document.getElementById('pDesc').innerText = product.desc;
+
+  const mainImg = document.getElementById('mainImage');
+  mainImg.src = product.images[0];
+
+  const thumbContainer = document.getElementById('thumbContainer');
+  thumbContainer.innerHTML = '';
+
+  product.images.forEach((imgSrc, index) => {
+    const thumb = document.createElement('div');
+    thumb.className = `thumb-item ${index === 0 ? 'active' : ''}`;
+    thumb.innerHTML = `<img src="${imgSrc}" alt="Փոքրապատկեր">`;
+    
+    thumb.addEventListener('click', () => {
+      mainImg.src = imgSrc;
+      document.querySelectorAll('.thumb-item').forEach(el => el.classList.remove('active'));
+      thumb.classList.add('active');
+    });
+
+    thumbContainer.appendChild(thumb);
+  });
+
+  // Size Button selection logic
+  document.querySelectorAll('.size-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>
